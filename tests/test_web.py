@@ -1,7 +1,10 @@
 """Prueba la web pública local contra el Supabase real. Usa: python3 tests/test_web.py <carpeta_capturas>
 Hace una compra de prueba (cliente 'TEST Borrar', tel 1100000000) — se borra antes de lanzar."""
-import subprocess, sys, time, pathlib
+import os, subprocess, sys, time, pathlib
 from playwright.sync_api import sync_playwright
+
+if os.environ.get("FL_PEDIDOS_DE_PRUEBA") != "1":
+    sys.exit("Esta prueba crea pedidos en la base REAL (la tienda ya está en uso). Corré con FL_PEDIDOS_DE_PRUEBA=1 y borrá los pedidos TEST después.")
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp")

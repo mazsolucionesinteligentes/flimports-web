@@ -83,7 +83,11 @@ def test_pedido_real(producto_id=None):
 
 
 if __name__ == "__main__":
+    import os
     for nombre, f in list(globals().items()):
+        if nombre == "test_pedido_real" and os.environ.get("FL_PEDIDOS_DE_PRUEBA") != "1":
+            print("salteo test_pedido_real (crea un pedido en la base real; FL_PEDIDOS_DE_PRUEBA=1 para correrlo)")
+            continue
         if nombre.startswith("test_"):
             f()
             print("OK", nombre)
