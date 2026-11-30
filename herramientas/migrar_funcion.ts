@@ -1,4 +1,4 @@
-// Función TEMPORAL "migrar": copia productos + fotos del Supabase viejo de FL al nuevo. Solo corre si la tabla está vacía.
+// Función TEMPORAL "migrar": copia productos + fotos del Supabase viejo de FL al nuevo. Saltea los ya copiados; máx. 25 por llamada.
 // Se borra después de usarla.
 const URL_NUEVA = Deno.env.get("SUPABASE_URL")!;
 const SR = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY") ||
@@ -9,10 +9,11 @@ const h: Record<string, string> = SR.startsWith("sb_") ? { apikey: SR } : { apik
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("POST", { status: 405 });
   const filas: any[] = await req.json();
-  const c = await fetch(`${URL_NUEVA}/rest/v1/productos?select=id&limit=1`, { headers: h });
-  if ((await c.json()).length) return Response.json({ error: "ya hay productos, no migro" }, { status: 409 });
+  const c = await fetch(`${URL_NUEVA}/rest/v1/productos?select=id`, { headers: h });
+  const ya = new Set((await c.json()).map((x: any) => x.id));        // los ya copiados se saltean
+  if (ya.size >= 87) return Response.json({ error: "migración completa, no hago nada" }, { status: 409 });
   const log: string[] = [];
-  for (const f of filas) {
+  for (const f of filas.filter((x) => !ya.has(x.id)).slice(0, 25)) {
     let img = "";
     if (f.imagen) {
       const r = await fetch(f.imagen.startsWith("http") ? f.imagen : VIEJA + f.imagen);
