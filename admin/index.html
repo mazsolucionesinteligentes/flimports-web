@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · FL Imports</title>
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<section id="v-login" hidden>
+  <form id="f-login" class="login">
+    <img src="../img/logo.png" alt="FL Imports" width="180" height="96">
+    <h1>Panel de FL Imports</h1>
+    <label>Usuario o email<input name="usuario" autocomplete="username" required></label>
+    <label>Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+    <p class="error" id="err-login" hidden></p>
+    <button class="btn oro grande" type="submit">Entrar</button>
+  </form>
+</section>
+
+<section id="v-app" hidden>
+  <aside class="menu" id="menu">
+    <div class="menu-cab"><img src="../img/logo.png" alt="FL Imports" width="96" height="51"><button class="btn gris solo-celu" id="b-menu" type="button">Menú</button></div>
+    <nav id="nav"></nav>
+    <div class="menu-pie"><a href="../" target="_blank" rel="noopener">Ver la web ↗</a><button class="link" id="b-salir" type="button">Salir</button></div>
+  </aside>
+  <main class="principal"><div id="vista"><p class="cargando">Cargando…</p></div></main>
+</section>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
