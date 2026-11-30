@@ -132,6 +132,7 @@ async function confirmar(f) {
 }
 
 function listo(r, datos) {
+  window.scrollTo(0, 0);
   const contacto = cfg.contactos[0];
   const msj = `Hola! Soy ${datos.nombre}. Hice el pedido ${r.numero} por ${pesos(r.total)}`
     + (r.modo_pago === 'sena' ? ` y transferí la seña de ${pesos(r.a_pagar_ahora)}.` : ` y transferí ${pesos(r.a_pagar_ahora)}.`)

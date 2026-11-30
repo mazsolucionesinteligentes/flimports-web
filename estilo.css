@@ -164,3 +164,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--oro);outline-off
   .details{padding:10px}
   .item .agregar{margin:0 10px 10px;font-size:11px;padding:8px;min-height:40px}
 }
+
+/* El logo tiene fondo negro: "lighten" lo funde con el fondo oscuro */
+.marca img,.hero img,.pie img{mix-blend-mode:lighten}
