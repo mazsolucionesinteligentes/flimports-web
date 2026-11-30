@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguí tu pedido · FL Imports</title>
+<meta name="description" content="Consultá el estado de tu pedido de FL Imports con tu número de pedido y teléfono.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<main class="contenido" style="max-width:720px">
+  <h1 class="titulo">Seguí tu pedido</h1>
+  <form class="caja form" id="f">
+    <label>Número de pedido<input name="numero" placeholder="FL-00001" required autocapitalize="characters"></label>
+    <label>Teléfono con el que lo hiciste<input name="telefono" type="tel" required placeholder="11 1234-5678"></label>
+    <p class="error" id="err" hidden></p>
+    <button class="btn grande" type="submit" style="width:100%">Ver estado</button>
+  </form>
+  <div id="res"></div>
+</main>
+<script type="module" src="../js/seguimiento.js"></script>
+</body>
+</html>

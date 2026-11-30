@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo · FL Imports</title>
+<meta name="description" content="Catálogo de FL Imports: perfumes importados y más, por encargo. Buscá por marca, categoría y precio.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<main class="contenido">
+  <h1 class="titulo" id="titulo">Catálogo</h1>
+  <div class="barra">
+    <input type="search" id="q" placeholder="Buscar por nombre o marca…" aria-label="Buscar">
+    <select id="orden" aria-label="Ordenar">
+      <option value="">Destacados</option>
+      <option value="precio-asc">Menor precio</option>
+      <option value="precio-desc">Mayor precio</option>
+      <option value="nombre">Nombre A–Z</option>
+      <option value="nuevos">Últimos agregados</option>
+    </select>
+    <button class="btn outline btn-filtros" id="b-filtros" type="button">Filtros</button>
+  </div>
+  <div class="catalogo">
+    <aside class="filtros" id="filtros">
+      <h3>Filtrar</h3>
+      <label>Categoría<select id="cat"><option value="">Todas</option></select></label>
+      <label>Marca<select id="marca"><option value="">Todas</option></select></label>
+      <label>Género<select id="genero"><option value="">Todos</option><option>Masculino</option><option>Femenino</option><option>Unisex</option></select></label>
+      <label>Precio<span class="dos"><input type="number" id="min" placeholder="Desde" min="0" step="1000"><input type="number" id="max" placeholder="Hasta" min="0" step="1000"></span></label>
+      <button class="btn outline" id="limpiar" type="button">Limpiar filtros</button>
+    </aside>
+    <section>
+      <p class="resultados" id="resultados"></p>
+      <div class="grid" id="grid"><p class="cargando">Cargando…</p></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="../js/catalogo.js"></script>
+</body>
+</html>

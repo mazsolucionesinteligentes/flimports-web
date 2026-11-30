@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FL Imports · Perfumes y productos importados por encargo</title>
+<meta name="description" content="Perfumes importados originales y más, por encargo. Pedidos del 1 al 10, del 11 al 20 y del 21 a fin de mes. Pagá el total o dejá una seña por transferencia.">
+<meta property="og:title" content="FL Imports · Productos importados por encargo">
+<meta property="og:description" content="Perfumería, maquillaje, belleza y tecnología importada. Encargá antes del cierre de cada pedido.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<section class="hero">
+  <img src="img/logo.png" alt="FL Imports" width="300" height="160">
+  <h1>EXCLUSIVIDAD EN CADA DETALLE</h1>
+  <p>Productos importados y seleccionados especialmente para vos. Trabajamos <b>por encargo</b>: encargás, cerramos el pedido y te llega.</p>
+  <div class="reloj">
+    <h2>El pedido actual cierra en</h2>
+    <div class="cuenta" id="cuenta"></div>
+    <p id="reloj-txt"></p>
+  </div>
+  <a class="btn grande" href="catalogo/">Ver catálogo</a>
+</section>
+
+<section class="seccion" id="categorias" hidden><h2>Categorías</h2><div class="cats" id="cats"></div></section>
+<section class="seccion"><h2 id="dest-titulo">Destacados</h2><div class="grid" id="destacados"><p class="cargando">Cargando…</p></div>
+  <p style="text-align:center;margin-top:24px"><a class="btn outline" href="catalogo/">Ver todo el catálogo</a></p></section>
+
+<section class="seccion" id="como"><h2>Cómo comprar</h2>
+  <div class="pasos">
+    <div class="paso"><h3>Elegí</h3><p>Agregá al carrito lo que quieras antes del cierre del pedido.</p></div>
+    <div class="paso"><h3>Confirmá</h3><p>Completá tus datos, elegí retiro o envío y si pagás el total o una seña.</p></div>
+    <div class="paso"><h3>Pagá</h3><p>Transferí y mandanos el comprobante por WhatsApp. Con el pago confirmado, tu pedido entra en la tanda.</p></div>
+    <div class="paso"><h3>Recibí</h3><p>Al cierre pedimos todo y llega pocos días después. Seguí tu pedido con tu número.</p></div>
+  </div></section>
+
+<section class="seccion faq" id="faq"><h2>Preguntas frecuentes</h2><div id="faqs"></div></section>
+
+<script type="module" src="js/inicio.js"></script>
+</body>
+</html>
