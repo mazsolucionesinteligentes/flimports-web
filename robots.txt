@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /carrito/
+Sitemap: https://flimports.com.ar/sitemap.xml
