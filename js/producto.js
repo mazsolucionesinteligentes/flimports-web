@@ -8,7 +8,7 @@ const app = document.getElementById('app');
 const id = Number(new URLSearchParams(location.search).get('id'));
 
 const [{ data: p }, cfg, c, { data: cats }] = await Promise.all([
-  sb.from('productos').select('*').eq('id', id).maybeSingle(), config(), cicloActual(),
+  sb.from('productos').select('id,nombre,slug,descripcion,categoria_id,marca,genero,precio,imagen_url,galeria,disponible,destacado,actualizado').eq('id', id).maybeSingle(), config(), cicloActual(),
   sb.from('categorias').select('id,nombre,slug,padre_id'),
 ]);
 
