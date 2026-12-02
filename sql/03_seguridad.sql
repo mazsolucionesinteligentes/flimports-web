@@ -32,7 +32,8 @@ values ('productos', 'productos', true, 10485760)
 on conflict (id) do update set public = true, file_size_limit = 10485760;
 
 drop policy if exists "productos lee" on storage.objects;
-create policy "productos lee" on storage.objects for select using (bucket_id = 'productos');
+-- Solo el panel (logueado) puede listar; la tienda usa URLs públicas, que no pasan por RLS (02/12/2026).
+create policy "productos lee" on storage.objects for select to authenticated using (bucket_id = 'productos');
 drop policy if exists "productos sube" on storage.objects;
 create policy "productos sube" on storage.objects for insert to authenticated with check (bucket_id = 'productos');
 drop policy if exists "productos cambia" on storage.objects;
