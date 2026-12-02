@@ -1,5 +1,5 @@
 // Piezas compartidas del panel: cliente con sesión, formato, estados, ciclos, modales, WhatsApp.
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from '../vendor/supabase.mjs';
 import { ciclo, cicloDeCodigo, cicloVecino, llegada, fechaCorta, fechaLarga, nombreCiclo } from '../js/ciclos.js';
 
 export { ciclo, cicloDeCodigo, cicloVecino, llegada, fechaCorta, fechaLarga, nombreCiclo };
@@ -198,7 +198,7 @@ export function numerosCiclo(pedidos, gastos = []) {
 
 /** Descarga un .xlsx con varias hojas: [{nombre, filas:[{col: valor}]}]. */
 export async function descargarExcel(nombreArchivo, hojas) {
-  const XLSX = await import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm');
+  const XLSX = (await import('../vendor/xlsx.mjs')).default;
   const libro = XLSX.utils.book_new();
   hojas.forEach((h) => XLSX.utils.book_append_sheet(libro, XLSX.utils.json_to_sheet(h.filas), h.nombre.slice(0, 31)));
   XLSX.writeFile(libro, nombreArchivo);
@@ -211,6 +211,7 @@ export function imprimir(titulo, html) {
     <style>body{font:14px Arial,sans-serif;margin:30px;color:#111}h1{font:22px Georgia,serif}h2{font:18px Georgia,serif;margin-top:26px}
     table{border-collapse:collapse;width:100%;margin-top:10px}th,td{border:1px solid #bbb;padding:7px 9px;text-align:left}th{background:#eee}
     td.n{text-align:right}.chico{color:#666;font-size:12px}@media print{button{display:none}}</style></head>
-    <body><button onclick="print()" style="float:right;padding:10px 16px">Imprimir / Guardar PDF</button>${html}</body></html>`);
+    <body><button id="imprimir" style="float:right;padding:10px 16px">Imprimir / Guardar PDF</button>${html}</body></html>`);
   w.document.close();
+  w.document.getElementById('imprimir').addEventListener('click', () => w.print());   // sin onclick en línea (CSP)
 }

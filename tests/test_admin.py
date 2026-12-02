@@ -13,10 +13,10 @@ try:
     with sync_playwright() as p:
         nav = p.chromium.launch(channel="chrome")
         for ancho, alto in [(1366, 860), (390, 844)]:
-            pag = nav.new_page(viewport={"width": ancho, "height": alto})
+            pag = nav.new_page(viewport={"width": ancho, "height": alto}, bypass_csp=True)  # wait_for_function usa eval
             pag.on("pageerror", lambda e: errores.append(f"{ancho} pageerror {e}"))
             pag.on("console", lambda m: m.type == "error" and errores.append(f"{ancho} console {m.text}"))
-            pag.route("**/supabase-js@2/+esm", lambda r: r.fulfill(body=FAKE, content_type="application/javascript"))
+            pag.route("**/vendor/supabase.mjs", lambda r: r.fulfill(body=FAKE, content_type="application/javascript"))
             pag.goto("http://localhost:8766/admin/")
             pag.fill("input[name=usuario]", "prueba")
             pag.fill("input[name=clave]", "x")      # el falso no valida nada
@@ -53,6 +53,24 @@ try:
                 assert pag.evaluate("__db.productos[0].precio") == 120000
                 print("flujo completo OK")
             pag.close()
+        # Verificación en 2 pasos: primera vez muestra el QR; código malo da error; el bueno entra
+        pag = nav.new_page(viewport={"width": 1366, "height": 860})
+        pag.on("pageerror", lambda e: errores.append(f"2p pageerror {e}"))
+        pag.on("console", lambda m: m.type == "error" and errores.append(f"2p console {m.text}"))
+        pag.add_init_script("window.__aal = 'aal1'")
+        pag.route("**/vendor/supabase.mjs", lambda r: r.fulfill(body=FAKE, content_type="application/javascript"))
+        pag.goto("http://localhost:8766/admin/")
+        pag.fill("input[name=usuario]", "prueba"); pag.fill("input[name=clave]", "x"); pag.click("#f-login button")
+        pag.wait_for_selector(".dp-fondo .dp-qr")
+        assert "SECRETOPRUEBA" in pag.inner_text(".dp-caja") or pag.locator("code").count() == 1
+        assert pag.is_hidden("#v-app"), "el panel no puede verse antes del código"
+        pag.fill("input[name=codigo]", "000000"); pag.click(".dp-btn"); pag.wait_for_selector(".dp-error:not([hidden])")
+        pag.fill("input[name=codigo]", "123456"); pag.click(".dp-btn")
+        pag.wait_for_selector("#nav a", state="attached"); assert pag.locator(".dp-fondo").count() == 0
+        # librerías locales con SRI: la de Excel carga bien
+        assert pag.evaluate("import('/vendor/xlsx.mjs').then(m => typeof m.default.utils.book_new)") == "function"
+        print("2 pasos OK")
+        pag.close()
         nav.close()
 finally:
     srv.terminate()

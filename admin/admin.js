@@ -1,5 +1,6 @@
 // Panel FL Imports: login + menú de pestañas. Cada pestaña es un módulo en tabs/<id>.js con `export async function render(el)`.
 import { sb, aviso } from './comun.js';
+import { dosPasos, vigilarInactividad } from './seguridad.js';
 
 const PESTANAS = [
   ['resumen', '📊', 'Resumen'], ['pedidos', '🧾', 'Pedidos'], ['pagos', '💵', 'Pagos'], ['clientes', '👥', 'Clientes'],
@@ -11,9 +12,11 @@ const $ = (id) => document.getElementById(id);
 
 async function mostrar() {
   const { data: { session } } = await sb.auth.getSession();
-  $('v-login').hidden = !!session;
-  $('v-app').hidden = !session;
-  if (session) ir();
+  // Solo se entra con el código de 6 números del celular (la base rechaza datos de clientes sin él).
+  const ok = !!session && await dosPasos(sb);
+  $('v-login').hidden = ok;
+  $('v-app').hidden = !ok;
+  if (ok) { vigilarInactividad(sb, 30, () => { location.hash = ''; mostrar(); }); ir(); }
 }
 
 async function ir() {

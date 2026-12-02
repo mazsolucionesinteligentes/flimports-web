@@ -82,6 +82,14 @@ export function createClient() {
       getSession: async () => ({ data: { session: sesion } }),
       signInWithPassword: async ({ email }) => { sesion = { user: { email } }; return { data: {}, error: null }; },
       signOut: async () => { sesion = null; return {}; },
+      // 2 pasos simulado: window.__aal = 'aal1' fuerza la pantalla de alta; el código válido es 123456
+      mfa: {
+        getAuthenticatorAssuranceLevel: async () => ({ data: { currentLevel: window.__aal || 'aal2', nextLevel: 'aal2' }, error: null }),
+        listFactors: async () => ({ data: { totp: [], all: [] }, error: null }),
+        unenroll: async () => ({ error: null }),
+        enroll: async () => ({ data: { id: 'f1', totp: { qr_code: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>', secret: 'SECRETOPRUEBA' } }, error: null }),
+        challengeAndVerify: async ({ code }) => code === '123456' ? (window.__aal = 'aal2', { error: null }) : ({ error: { message: 'Invalid TOTP code' } }),
+      },
     },
     storage: { from: () => ({ upload: async () => ({ error: null }), getPublicUrl: (r) => ({ data: { publicUrl: 'https://x/' + r } }) }) },
   };
